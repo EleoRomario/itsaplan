@@ -78,8 +78,8 @@ export async function apiFailure(res: Response): Promise<ApiError> {
 
 export async function request<T>(path: string, init?: RequestInit): Promise<T> {
   const res = await fetch(`${API_URL}${path}`, {
-    ...init,
     credentials: 'include',
+    ...init,
     // Never serve API reads from the HTTP cache — React Query owns caching, and a
     // browser-cached GET can return stale data after a mutation refetch.
     cache: 'no-store',

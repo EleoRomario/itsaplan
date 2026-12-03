@@ -13,14 +13,16 @@ import { HttpError } from './lib';
 import { countKeyRequests } from './key-rate-limit';
 import { getMcpClientRequest, getMcpOAuthToken } from './mcp-request';
 
-// GET routes that need no session. The raw attachment and avatar bytes routes
+// Routes that need no session. The raw attachment and avatar bytes routes
 // must work in <img>/<video> and external fetches. The invite lookup
 // (`GET /invites/:token`) renders the accept screen for a logged-out invitee, who
 // signs up from there; only accept/reject (POST) require a session. Every `/share/`
 // GET renders a public read-only shared issue or view, keyed by an unguessable
-// token. All ids are unguessable.
+// token. Public forms allow anyone with the slug to read and submit an issue.
 const PUBLIC_GET =
-  /^\/attachments\/[^/]+\/raw$|^\/chat-attachments\/[^/]+\/raw$|^\/initiative-attachments\/[^/]+\/raw$|^\/avatars\/[^/]+\/raw$|^\/invites\/[^/]+$|^\/share\//;
+  /^\/attachments\/[^/]+\/raw$|^\/chat-attachments\/[^/]+\/raw$|^\/initiative-attachments\/[^/]+\/raw$|^\/avatars\/[^/]+\/raw$|^\/invites\/[^/]+$|^\/share\/|^\/public\/forms\/[^/]+$/;
+
+const PUBLIC_POST = /^\/public\/forms\/[^/]+\/submit$/;
 
 type SessionResult = NonNullable<Awaited<ReturnType<typeof auth.api.getSession>>>;
 
@@ -45,8 +47,8 @@ export const authContext = new Elysia({ name: 'auth-context' }).resolve(
   async ({ request, path }): Promise<{ user: SessionUser | null }> => {
     const user = await requestUser(request);
     if (user) return { user: await signedIn(user) };
-    // The public raw-attachment route has no session and needs none.
     if (request.method === 'GET' && PUBLIC_GET.test(path)) return { user: null };
+    if (request.method === 'POST' && PUBLIC_POST.test(path)) return { user: null };
     throw new HttpError(401, 'Authentication required');
   },
 );

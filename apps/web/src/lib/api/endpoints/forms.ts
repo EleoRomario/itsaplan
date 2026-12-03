@@ -83,10 +83,12 @@ export const updateProjectForm = (projectKey: string, formId: number, patch: Pro
 export const deleteProjectForm = (projectKey: string, formId: number) =>
   request<void>(`/projects/${projectKey}/forms/${formId}`, { method: 'DELETE' });
 
-export const getPublicForm = (slug: string) => request<PublicForm>(`/public/forms/${slug}`);
+export const getPublicForm = (slug: string) =>
+  request<PublicForm>(`/public/forms/${encodeURIComponent(slug)}`, { credentials: 'omit' });
 
 export const submitPublicForm = (slug: string, input: SubmitPublicFormInput) =>
-  request<SubmitPublicFormResponse>(`/public/forms/${slug}/submit`, {
+  request<SubmitPublicFormResponse>(`/public/forms/${encodeURIComponent(slug)}/submit`, {
     method: 'POST',
+    credentials: 'omit',
     body: JSON.stringify(input),
   });

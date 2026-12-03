@@ -157,12 +157,13 @@ export async function getPublicForm(slug: string): Promise<PublicFormView | null
       form: projectForm,
       projectName: project.name,
       projectKey: project.key,
+      projectArchivedAt: project.archivedAt,
     })
     .from(projectForm)
     .innerJoin(project, eq(projectForm.projectId, project.id))
     .where(eq(projectForm.slug, slug.toLowerCase()));
 
-  if (!row) return null;
+  if (!row || !row.form.enabled || row.projectArchivedAt != null) return null;
 
   return {
     title: row.form.title,
@@ -190,7 +191,7 @@ export async function submitPublicForm(
     .innerJoin(project, eq(projectForm.projectId, project.id))
     .where(eq(projectForm.slug, slug.toLowerCase()));
 
-  if (!row || !row.form.enabled) {
+  if (!row || !row.form.enabled || row.project.archivedAt != null) {
     throw new HttpError(404, 'Form not found or disabled');
   }
 
