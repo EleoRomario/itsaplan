@@ -220,7 +220,8 @@ async function hasProjectLinkedCompanyReadAccess(
   const [directInitiative] = await db
     .select({ id: initiative.id })
     .from(initiative)
-    .where(and(inArray(initiative.projectId, projectIds), eq(initiative.companyId, companyId)))
+    .innerJoin(project, eq(project.teamId, initiative.teamId))
+    .where(and(inArray(project.id, projectIds), eq(initiative.companyId, companyId)))
     .limit(1);
   if (directInitiative) return true;
 
@@ -365,22 +366,19 @@ async function computeCompanyStats(
       .groupBy(project.companyId),
     db
       .select({
-        companyId: sql<number>`COALESCE(${initiative.companyId}, ${project.companyId})`,
-        cnt: sql<number>`count(*)::int`,
+        companyId: sql<number>`${initiative.companyId}`,
+        cnt: sql<number>`count(distinct ${initiative.id})::int`,
       })
       .from(initiative)
-      .innerJoin(project, eq(project.id, initiative.projectId))
+      .innerJoin(project, eq(project.teamId, initiative.teamId))
       .where(
         and(
-          inArray(initiative.projectId, projectIds),
+          inArray(project.id, projectIds),
           isNull(project.archivedAt),
-          sql`COALESCE(${initiative.companyId}, ${project.companyId}) IN (${sql.join(
-            companyIds.map((id) => sql`${id}`),
-            sql`, `,
-          )})`,
+          inArray(initiative.companyId, companyIds),
         ),
       )
-      .groupBy(sql`COALESCE(${initiative.companyId}, ${project.companyId})`),
+      .groupBy(initiative.companyId),
     db
       .select({
         companyId: effectiveCompanyId,
@@ -1084,12 +1082,8 @@ export async function getCompanyInitiatives(
   const projectIds = await accessibleProjectIds(userId);
   if (projectIds.length === 0) return [];
 
-  const effectiveCompanyId = sql<
-    number | null
-  >`COALESCE(${initiative.companyId}, ${project.companyId})`;
-
   const rows = await db
-    .select({
+    .selectDistinctOn([initiative.id], {
       id: initiative.id,
       title: initiative.title,
       status: initiative.status,
@@ -1102,16 +1096,16 @@ export async function getCompanyInitiatives(
       teamSlug: team.slug,
     })
     .from(initiative)
-    .innerJoin(project, eq(project.id, initiative.projectId))
-    .innerJoin(team, eq(team.id, project.teamId))
+    .innerJoin(team, eq(team.id, initiative.teamId))
+    .innerJoin(project, eq(project.teamId, team.id))
     .where(
       and(
-        inArray(initiative.projectId, projectIds),
+        inArray(project.id, projectIds),
         isNull(project.archivedAt),
-        eq(effectiveCompanyId, companyId),
+        eq(initiative.companyId, companyId),
       ),
     )
-    .orderBy(desc(initiative.createdAt));
+    .orderBy(initiative.id, desc(initiative.createdAt));
 
   if (rows.length === 0) return [];
 

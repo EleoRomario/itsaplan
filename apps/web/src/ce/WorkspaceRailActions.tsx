@@ -52,7 +52,7 @@ export default function WorkspaceRailActions({ variant = 'tile' }: { variant?: '
       {open && (
         <NewWorkspaceModal
           onClose={() => setOpen(false)}
-          onCreated={(workspace) => router.push(workspacePath(workspace.id))}
+          onCreated={(workspace) => router.push(workspacePath(workspace.slug))}
         />
       )}
     </>

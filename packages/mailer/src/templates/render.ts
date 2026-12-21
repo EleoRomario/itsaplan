@@ -1,15 +1,23 @@
 import juice from 'juice';
 import { Marked, type Token, type Tokens } from 'marked';
 import { localeDirection, type Locale } from '../locale';
-import { emailLinkHint } from './catalog';
+import { emailLinkHint, eventPhrases } from './catalog';
 import { LAYOUT_PLACEHOLDERS, type EmailLayout } from './layout';
-import type { EmailText } from './types';
+import type { EmailText, EventPhrase } from './types';
 
+// juice takes text like `{{…}}` for template code, which it sets aside and puts back, and a value
+// that holds such text can come out changed. An email holds no template code.
+for (const name of Object.keys(juice.codeBlocks)) delete juice.codeBlocks[name];
+
+// The instance an email comes from. Without a logo, the layout's image of it is left out.
 export interface EmailSite {
   name: string;
   url: string;
-  logoUrl: string;
+  logoUrl: string | null;
 }
+
+// The variables every email's text takes, whatever its template: the instance's name.
+export const SITE_VARIABLES = ['site_name'];
 
 export interface RenderedEmail {
   subject: string;
@@ -111,9 +119,46 @@ const plainMarkdown = new Marked({
 
 const VARIABLE = /\{(\w+)\}/g;
 
+const LOGO = '{logo_url}';
+
+// The layout without the logo: each image whose address is the logo's, and a table row that
+// holds one alone, so no empty header is left. God writes the layout, so it is read tag by tag,
+// in one pass, never by a pattern that backtracks.
+function withoutLogo(html: string): string {
+  const [before, ...tags] = html.split('<');
+  const name = (i: number) => /^\/?\w+/.exec(tags[i] ?? '')?.[0].toLowerCase();
+  const after = (i: number) => tags[i].slice(tags[i].indexOf('>') + 1);
+  const blank = (i: number) => tags[i] !== undefined && after(i).trim() === '';
+  const dropped = new Set<number>();
+  tags.forEach((tag, i) => {
+    const end = tag.indexOf('>');
+    if (name(i) !== 'img' || end === -1 || !tag.slice(0, end).includes(LOGO)) return;
+    dropped.add(i);
+    const row =
+      name(i - 2) === 'tr' &&
+      blank(i - 2) &&
+      name(i - 1) === 'td' &&
+      blank(i - 1) &&
+      blank(i) &&
+      name(i + 1) === '/td' &&
+      blank(i + 1) &&
+      name(i + 2) === '/tr';
+    if (row) for (const j of [i - 2, i - 1, i + 1, i + 2]) dropped.add(j);
+  });
+  return before + tags.map((tag, i) => (dropped.has(i) ? after(i) : `<${tag}`)).join('');
+}
+
 // One pass, so a value that holds "{ref}" stays as it is. A name with no value stays too.
 function fill(text: string, value: (name: string) => string | undefined): string {
   return text.replace(VARIABLE, (match, name: string) => value(name) ?? match);
+}
+
+export function eventPhrase(
+  event: EventPhrase,
+  locale: Locale,
+  vars: Record<string, string>,
+): string {
+  return fill(eventPhrases(locale)[event], (name) => vars[name]);
 }
 
 function unknownNames(written: string, names: string[]): string[] {
@@ -123,7 +168,10 @@ function unknownNames(written: string, names: string[]): string[] {
 
 // Saving refuses a name that nothing fills: a recipient would read it as it is written.
 export function unknownEmailVariables(text: EmailText, variables: string[]): string[] {
-  return unknownNames(`${text.subject} ${text.body} ${text.button}`, variables);
+  return unknownNames(`${text.subject} ${text.body} ${text.button}`, [
+    ...variables,
+    ...SITE_VARIABLES,
+  ]);
 }
 
 export function unknownLayoutPlaceholders(html: string): string[] {
@@ -174,28 +222,32 @@ export function renderEmail(input: {
   site: EmailSite;
 }): RenderedEmail {
   const { text, layout, locale, vars, url, site } = input;
-  const value = (name: string) => (Object.hasOwn(vars, name) ? vars[name] : undefined);
+  const value = (name: string) =>
+    Object.hasOwn(vars, name) ? vars[name] : name === 'site_name' ? site.name : undefined;
   const htmlValue = (name: string) => {
     const raw = value(name);
     return raw === undefined ? undefined : escapeHtml(raw).replace(/\n/g, '<br>');
   };
 
+  // A paragraph that is one variable is left out while that variable is empty.
+  const body = text.body.replace(/(^|\n\n)\{(\w+)\}(?=\n\n|$)/g, (paragraph, _, name: string) =>
+    value(name) === '' ? '' : paragraph,
+  );
   const subject = fill(text.subject, (name) => value(name)?.replace(/[\r\n]+/g, ' '));
   const parseOptions = { async: false, walkTokens: fillAddresses(value) } as const;
-  const plain = fill(plainMarkdown.parse(text.body, parseOptions).trim(), value);
+  const plain = fill(plainMarkdown.parse(body, parseOptions).trim(), value);
   const parts: Record<string, string> = {
-    content: fill(htmlMarkdown.parse(text.body, parseOptions), htmlValue),
+    content: fill(htmlMarkdown.parse(body, parseOptions), htmlValue),
     button: url ? actionHtml(fill(text.button, value), url, locale) : '',
     subject: escapeHtml(subject),
     lang: locale,
     dir: localeDirection(locale),
     site_name: escapeHtml(site.name),
     site_url: escapeHtml(site.url),
-    logo_url: escapeHtml(site.logoUrl),
+    logo_url: escapeHtml(site.logoUrl ?? ''),
   };
-  const filled = fill(layout.html, (name) =>
-    Object.hasOwn(parts, name) ? parts[name] : undefined,
-  );
+  const html = site.logoUrl ? layout.html : withoutLogo(layout.html);
+  const filled = fill(html, (name) => (Object.hasOwn(parts, name) ? parts[name] : undefined));
   return {
     subject,
     text: url ? `${plain}\n\n${url}` : plain,

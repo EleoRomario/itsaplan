@@ -24,7 +24,10 @@ export type WidgetType =
   | 'agent_runs'
   | 'agent_health'
   | 'webhook_health'
-  | 'agent_workload';
+  | 'agent_workload'
+  | 'velocity'
+  | 'cycle_people'
+  | 'cycle_time';
 
 export type BreakdownBy = 'status' | 'priority' | 'type' | 'assignee' | 'delegate';
 
@@ -74,6 +77,10 @@ export interface WidgetConfig {
   forecastWeeks?: number;
   // burnup — a single projection line, or a range of about ±40% around it
   forecast?: 'line' | 'range';
+  // burnup and breakdown — the cycle active now in place of the whole project
+  currentCycle?: boolean;
+  // Home dashboards — the project whose cycles a cycle widget shows
+  projectId?: number;
 }
 
 export interface WidgetInstance {
@@ -119,6 +126,9 @@ export const WIDGET_DEFAULTS: Record<
   agent_health: { w: 3, h: 3, minH: 3, config: { days: 30 } },
   webhook_health: { w: 3, h: 3, minH: 3, config: { days: 30 } },
   agent_workload: { w: 6, h: 6, minH: 3, config: {} },
+  velocity: { w: 6, h: 7, minH: 7, config: {} },
+  cycle_people: { w: 6, h: 8, minH: 3, config: {} },
+  cycle_time: { w: 6, h: 7, minH: 3, config: {} },
 };
 
 // A fresh widget instance with a unique id and the type's default size/config.

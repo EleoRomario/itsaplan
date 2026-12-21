@@ -33,8 +33,13 @@
   "removeWidget": "Удалить виджет",
   "lastDays": "Последние {days} дн.",
   "showRows": "Показать {count}",
+  "currentCycle": "Текущий цикл",
+  "noActiveCycle": "Нет активного цикла.",
+  "cycleEmpty": "В этом цикле пока нет задач.",
+  "cyclesOff": "Циклы в этом проекте выключены.",
   "widgetGroups": {
     "issues": "Задачи",
+    "cycles": "Циклы",
     "agents": "AI-агенты и вебхуки"
   },
   "widgets": {
@@ -82,6 +87,18 @@
       "label": "Загрузка агентов",
       "description": "По агентам: открытые делегированные задачи и успешные запуски"
     },
+    "velocity": {
+      "label": "Скорость",
+      "description": "Запланированные и выполненные задачи в последних завершённых циклах"
+    },
+    "cycle_people": {
+      "label": "Люди в цикле",
+      "description": "Прогресс текущего цикла по людям или меткам"
+    },
+    "cycle_time": {
+      "label": "Время в колонках",
+      "description": "Сколько выполненные задачи текущего цикла провели в каждой колонке"
+    },
     "project_progress": {
       "label": "Project progress",
       "description": "Task completion percentage and state breakdown over time"
@@ -109,6 +126,7 @@
   },
   "breakdown": {
     "empty": "Задач пока нет.",
+    "wholeProject": "Весь проект",
     "by": {
       "status": "Статус",
       "priority": "Приоритет",
@@ -253,6 +271,7 @@
   },
   "agentWorkload": {
     "empty": "В этом проекте нет агентов.",
+    "emptySeveral": "В этих проектах нет агентов.",
     "agent": "Агент",
     "delegated": "Делегировано",
     "runs": "Запуски",
@@ -267,6 +286,22 @@
     "inProgress": "В работе",
     "backlog": "Бэклог",
     "unassigned": "Без исполнителя"
+  },
+  "allProjects": "Все проекты",
+  "home": {
+    "emptyTitle": "Дашбордов пока нет",
+    "emptyDescription": "Дашборд здесь считает задачи нескольких команд и проектов вместе.",
+    "namePlaceholder": "Обзор компании",
+    "settings": "Настройки дашборда",
+    "create": "Создать дашборд",
+    "created": "Дашборд создан",
+    "saved": "Дашборд сохранён",
+    "delete": "Удалить дашборд",
+    "deleteTitle": "Удалить дашборд?",
+    "deleteText": "Дашборд «{name}» удалится у всех, кто его видит. Проекты не изменятся.",
+    "deleted": "Дашборд удалён",
+    "noProjectsTitle": "Нет проектов для показа",
+    "noProjectsDescription": "Ни в одном из его проектов у вас нет доступа к дашбордам."
   },
   "projectProgress": {
     "taskProgress": "Task progress",

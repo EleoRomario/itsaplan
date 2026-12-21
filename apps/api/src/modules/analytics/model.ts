@@ -1,7 +1,8 @@
 import { t } from 'elysia';
 import { ActivityPayloadResponse } from '#shared/activity';
 import { agentRunTrigger } from '#modules/agents/model';
-import { instantQuery } from '#shared/schemas';
+import { ActorSourceResponse } from '#modules/git/model';
+import { idListQuery, instantQuery } from '#shared/schemas';
 
 export const StatsDto = t.Object({
   open: t.Number(),
@@ -54,12 +55,14 @@ export const BurnupDto = t.Object({
 
 const ActivityItem = t.Object({
   id: t.Number(),
+  projectId: t.Number(),
   issueId: t.Number(),
   issueSequence: t.Number(),
   issueTitle: t.String(),
   kind: t.String(),
   actorUserId: t.Nullable(t.String()),
   actorName: t.Nullable(t.String()),
+  actorSource: ActorSourceResponse,
   body: t.Nullable(t.String()),
   action: t.Nullable(t.String()),
   payload: ActivityPayloadResponse,
@@ -78,6 +81,7 @@ export const ActivityPage = t.Object({
 
 const AgentRunFeedItem = t.Object({
   id: t.Number(),
+  projectId: t.Number(),
   status: t.String(),
   trigger: agentRunTrigger,
   agentId: t.Number(),
@@ -132,6 +136,9 @@ export const breakdownQuery = t.Object({
     t.Literal('assignee'),
     t.Literal('delegate'),
   ]),
+  cycleId: t.Optional(
+    t.Integer({ description: 'Cycle id from list_cycles. Counts only the issues in that cycle.' }),
+  ),
 });
 
 export const pulseQuery = t.Object({
@@ -170,3 +177,22 @@ export const agentRunFeedQuery = t.Object({
 });
 
 export const daysQuery = t.Object({ days: t.Optional(t.Numeric()) });
+
+// The same queries for the metrics counted over several projects, which name the projects.
+const countedProjects = {
+  projectIds: idListQuery('Comma-separated ids of the projects to count.'),
+};
+export const homeBreakdownQuery = t.Object({
+  by: breakdownQuery.properties.by,
+  ...countedProjects,
+});
+export const homePulseQuery = t.Object({ ...pulseQuery.properties, ...countedProjects });
+export const homeThroughputQuery = t.Object({ ...throughputQuery.properties, ...countedProjects });
+export const homeBurnupQuery = t.Object({ ...burnupQuery.properties, ...countedProjects });
+export const homeActivityQuery = t.Object({ ...activityQuery.properties, ...countedProjects });
+export const homeAgentRunFeedQuery = t.Object({
+  ...agentRunFeedQuery.properties,
+  ...countedProjects,
+});
+export const homeDaysQuery = t.Object({ ...daysQuery.properties, ...countedProjects });
+export const homeAgentWorkloadQuery = t.Object(countedProjects);

@@ -12,6 +12,14 @@ export const it: EmailLocaleTexts = {
     manager: 'manager',
     member: 'membro',
   },
+  events: {
+    assigned: "{actor} ti ha assegnato l'issue",
+    mentioned: '{actor} ti ha menzionato',
+    commented: '{actor} ha commentato',
+    stateChanged: '{actor} ha cambiato lo stato da {from} a {to}',
+    stateChangedPlain: '{actor} ha cambiato lo stato',
+    reacted: '{actor} ha reagito al tuo commento con {emoji}',
+  },
   templates: {
     reset: {
       subject: 'Reimposta la tua password',
@@ -29,14 +37,24 @@ export const it: EmailLocaleTexts = {
       button: 'Accedi',
     },
     inviteProject: {
-      subject: "Sei stato invitato in {project} su It's a Plan",
+      subject: 'Sei stato invitato in {project} su {site_name}',
       body: `{inviter} ti ha invitato a unirti a {project} come {role}.\n\n${INVITE_NEXT}`,
       button: "Apri l'invito",
     },
     inviteTeam: {
-      subject: "Sei stato invitato in {team} su It's a Plan",
+      subject: 'Sei stato invitato in {team} su {site_name}',
       body: `{inviter} ti ha invitato a unirti al team {team} come {role}.\n\n${INVITE_NEXT}`,
       button: "Apri l'invito",
+    },
+    joinRequested: {
+      subject: '{requester} chiede di entrare in {workspace}',
+      body: '{requester} chiede di entrare nel workspace {workspace} su {site_name}.\n\nAggiungi questa persona a un progetto o rifiuta la richiesta nella posta in arrivo.',
+      button: 'Apri la richiesta',
+    },
+    joinAccepted: {
+      subject: 'La tua richiesta di accesso a {workspace} è stata accettata',
+      body: '{actor} ha accettato la tua richiesta di entrare nel workspace {workspace} e ti ha aggiunto al progetto {project} come {role}.',
+      button: 'Apri il progetto',
     },
     assigned: {
       subject: '{ref}: assegnato a te',
@@ -74,8 +92,8 @@ export const it: EmailLocaleTexts = {
       button: 'Apri il documento',
     },
     test: {
-      subject: "It's a Plan: test email",
-      body: "Se stai leggendo questo, le email di It's a Plan funzionano.",
+      subject: '{site_name}: test email',
+      body: 'Se stai leggendo questo, le email di {site_name} funzionano.',
       button: '',
     },
   },

@@ -33,8 +33,13 @@
   "removeWidget": "위젯 제거",
   "lastDays": "최근 {days}일",
   "showRows": "{count}개 표시",
+  "currentCycle": "현재 사이클",
+  "noActiveCycle": "진행 중인 사이클이 없습니다.",
+  "cycleEmpty": "이 사이클에 아직 이슈가 없습니다.",
+  "cyclesOff": "이 프로젝트에서 사이클이 꺼져 있습니다.",
   "widgetGroups": {
     "issues": "이슈",
+    "cycles": "사이클",
     "agents": "AI 에이전트 및 웹훅"
   },
   "widgets": {
@@ -82,6 +87,18 @@
       "label": "AI 에이전트 작업량",
       "description": "에이전트별 위임된 열린 이슈와 성공한 실행"
     },
+    "velocity": {
+      "label": "속도",
+      "description": "최근 끝난 사이클에서 계획하고 완료한 이슈"
+    },
+    "cycle_people": {
+      "label": "사이클 담당자",
+      "description": "현재 사이클의 사람별 또는 레이블별 진행 상황"
+    },
+    "cycle_time": {
+      "label": "열별 체류 시간",
+      "description": "현재 사이클에서 완료된 이슈가 각 열에 머문 시간"
+    },
     "project_progress": {
       "label": "Project progress",
       "description": "Task completion percentage and state breakdown over time"
@@ -109,6 +126,7 @@
   },
   "breakdown": {
     "empty": "아직 이슈가 없습니다.",
+    "wholeProject": "전체 프로젝트",
     "by": {
       "status": "상태",
       "priority": "우선순위",
@@ -253,6 +271,7 @@
   },
   "agentWorkload": {
     "empty": "이 프로젝트에는 AI 에이전트가 없습니다.",
+    "emptySeveral": "이 프로젝트들에는 AI 에이전트가 없습니다.",
     "agent": "AI 에이전트",
     "delegated": "위임된 이슈",
     "runs": "실행",
@@ -267,6 +286,22 @@
     "inProgress": "진행 중",
     "backlog": "백로그",
     "unassigned": "담당자 없음"
+  },
+  "allProjects": "모든 프로젝트",
+  "home": {
+    "emptyTitle": "아직 대시보드가 없습니다",
+    "emptyDescription": "이곳의 대시보드는 여러 팀과 프로젝트의 작업을 함께 집계합니다.",
+    "namePlaceholder": "회사 현황",
+    "settings": "대시보드 설정",
+    "create": "대시보드 만들기",
+    "created": "대시보드를 만들었습니다",
+    "saved": "대시보드를 저장했습니다",
+    "delete": "대시보드 삭제",
+    "deleteTitle": "대시보드를 삭제할까요?",
+    "deleteText": "“{name}” 대시보드가 이를 보는 모든 사람에게서 삭제됩니다. 프로젝트는 그대로 유지됩니다.",
+    "deleted": "대시보드를 삭제했습니다",
+    "noProjectsTitle": "표시할 프로젝트가 없습니다",
+    "noProjectsDescription": "이 대시보드의 어느 프로젝트에서도 대시보드를 볼 권한이 없습니다."
   },
   "projectProgress": {
     "taskProgress": "Task progress",

@@ -1,12 +1,15 @@
 import {
   CalendarArrowUp,
   CalendarClock,
+  ClipboardClock,
   Clock,
   Hash,
-  RefreshCw,
-  Target,
+  CirclePlay,
+  Box,
+  Navigation2,
   Timer,
 } from 'lucide-react';
+import { memo } from 'react';
 import { useTranslations } from 'next-intl';
 import type { BoardIssue } from '@/lib/api/endpoints/issues';
 import { type Maps } from '@/utils/project';
@@ -18,20 +21,23 @@ import {
   AssigneeAvatar,
   DateBadge,
   DelegateAvatar,
+  FACT,
   LabelBadge,
-  PILL,
   PriorityBadge,
-} from '@/features/issue/components/shared/IssueBadges';
+} from '@/components/common/IssueBadges';
 import { Badge } from '@/components/ui/badge';
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip';
-import { StateIcon } from '@/features/issue/components/shared/IssueIcons';
+import StateIcon from '@/components/common/StateIcon';
+import ActorSourceIcon from '@/components/common/git/ActorSourceIcon';
 import { IssueIdentifier } from '../shared/IssueIdentifier';
 import { IssueCardLinks } from './IssueCardLinks';
 import { IssueCardSubtasks } from './IssueCardSubtasks';
 
 // One board card's content. Which properties render is driven by `properties`.
 // onOpen opens an issue the card links to; the drag preview passes none.
-export function IssueCardBody({
+// Memoized: a card renders again each time a drag moves to another drop target, and its
+// content does not change with it.
+export const IssueCardBody = memo(function IssueCardBody({
   issue,
   maps,
   properties,
@@ -43,6 +49,7 @@ export function IssueCardBody({
   onOpen?: (id: number) => void;
 }) {
   const t = useTranslations('workItems');
+  const tFields = useTranslations('issue.fields');
   const has = (p: DisplayProperty) => properties.includes(p);
   const type = issue.typeId != null ? maps.typeById.get(issue.typeId) : undefined;
   const assignee =
@@ -52,7 +59,11 @@ export function IssueCardBody({
   const initiative = issue.initiative ?? undefined;
   const cycle = issue.cycle ?? undefined;
   const column = maps.columnById.get(issue.columnId);
+  const project = has('project') ? maps.projectById.get(issue.projectId) : undefined;
+  const source = has('source') ? issue.source : null;
+  const leadShown = source !== null || has('id');
   const metaShown =
+    project ||
     has('statusAge') ||
     (has('dueDate') && issue.dueDate) ||
     (has('startDate') && issue.startDate) ||
@@ -61,6 +72,7 @@ export function IssueCardBody({
     (has('cycle') && cycle) ||
     (has('estimatePoints') && issue.estimatePoints != null) ||
     (has('estimateTime') && issue.estimateMinutes != null) ||
+    (has('loggedTime') && issue.loggedMinutes > 0) ||
     (has('labels') && issue.labelIds.length > 0);
   const footerShown =
     has('created') ||
@@ -70,16 +82,21 @@ export function IssueCardBody({
 
   return (
     <>
-      {(has('id') || (has('priority') && issue.priority)) && (
+      {(leadShown || (has('priority') && issue.priority)) && (
         <div
-          className={cn('mb-2 flex items-center', has('id') ? 'justify-between' : 'justify-end')}
+          className={cn('mb-2 flex items-center', leadShown ? 'justify-between' : 'justify-end')}
         >
-          {has('id') && (
-            <IssueIdentifier
-              issue={issue}
-              className="text-xs text-muted-foreground"
-              onOpenAncestor={onOpen}
-            />
+          {leadShown && (
+            <span className="flex min-w-0 items-center gap-1.5">
+              {source && <ActorSourceIcon source={source} />}
+              {has('id') && (
+                <IssueIdentifier
+                  issue={issue}
+                  className="text-xs text-subtle-foreground"
+                  onOpenAncestor={onOpen}
+                />
+              )}
+            </span>
           )}
           {has('priority') && issue.priority && <PriorityBadge priority={issue.priority} />}
         </div>
@@ -96,17 +113,29 @@ export function IssueCardBody({
             <TooltipContent>{column.name}</TooltipContent>
           </Tooltip>
         )}
-        <span dir="auto" className="line-clamp-2 text-sm leading-snug text-foreground">
+        <span
+          dir="auto"
+          className={cn(
+            'line-clamp-2 text-sm leading-snug',
+            column?.stateType === 'completed' ? 'text-muted-foreground' : 'text-foreground',
+          )}
+        >
           {issue.title}
         </span>
       </div>
 
       {metaShown && (
-        <div className="flex min-h-[22px] flex-wrap items-center gap-1">
+        <div className="flex min-h-[22px] flex-wrap items-center gap-x-2.5 gap-y-1">
+          {project && (
+            <Badge variant="outline" className={FACT}>
+              <Box className="size-2.5" />
+              {project.name}
+            </Badge>
+          )}
           {has('statusAge') && (
             <Tooltip>
               <TooltipTrigger asChild>
-                <Badge variant="outline" className={PILL}>
+                <Badge variant="outline" className={FACT}>
                   <Timer className="size-2.5" />
                   {formatDurationShort(issue.statusSince)}
                 </Badge>
@@ -132,7 +161,7 @@ export function IssueCardBody({
             />
           )}
           {has('type') && type && (
-            <Badge variant="outline" className={PILL}>
+            <Badge variant="outline" className={FACT}>
               <span
                 className="inline-block h-1.5 w-1.5 rounded-full"
                 style={{ backgroundColor: type.color }}
@@ -141,28 +170,41 @@ export function IssueCardBody({
             </Badge>
           )}
           {has('initiative') && initiative && (
-            <Badge variant="outline" className={cn(PILL, 'max-w-full')}>
-              <Target className="size-2.5 shrink-0" />
+            <Badge variant="outline" className={cn(FACT, 'max-w-full')}>
+              <Navigation2 className="size-2.5 shrink-0" />
               <span className="truncate">{initiative.title}</span>
             </Badge>
           )}
           {has('cycle') && cycle && (
-            <Badge variant="outline" className={cn(PILL, 'max-w-full')}>
-              <RefreshCw className="size-2.5 shrink-0" />
+            <Badge variant="outline" className={cn(FACT, 'max-w-full')}>
+              <CirclePlay className="size-2.5 shrink-0" />
               <span className="truncate">{cycle.name}</span>
             </Badge>
           )}
           {has('estimatePoints') && issue.estimatePoints != null && (
-            <Badge variant="outline" className={PILL}>
+            <Badge variant="outline" className={FACT}>
               <Hash className="size-2.5" />
               {issue.estimatePoints}
             </Badge>
           )}
           {has('estimateTime') && issue.estimateMinutes != null && (
-            <Badge variant="outline" className={PILL}>
+            <Badge variant="outline" className={FACT}>
               <Clock className="size-2.5" />
               {formatMinutes(issue.estimateMinutes)}
             </Badge>
+          )}
+          {has('loggedTime') && issue.loggedMinutes > 0 && (
+            <Tooltip>
+              <TooltipTrigger asChild>
+                <Badge variant="outline" className={FACT}>
+                  <ClipboardClock className="size-2.5" />
+                  {formatMinutes(issue.loggedMinutes)}
+                </Badge>
+              </TooltipTrigger>
+              <TooltipContent>
+                {tFields('timeLoggedValue', { time: formatMinutes(issue.loggedMinutes) })}
+              </TooltipContent>
+            </Tooltip>
           )}
           {has('labels') &&
             issue.labelIds.map((id) => {
@@ -175,7 +217,7 @@ export function IssueCardBody({
 
       {footerShown && (
         <div className="mt-2 flex items-center justify-between gap-2">
-          <span className="text-[11px] text-muted-foreground/70">
+          <span className="text-[11px] text-subtle-foreground">
             {has('created') && t('createdOn', { date: formatShortDate(issue.createdAt) })}
             {has('created') && has('updated') && ' · '}
             {has('updated') && t('updatedOn', { date: formatShortDate(issue.updatedAt) })}
@@ -201,8 +243,13 @@ export function IssueCardBody({
         </div>
       )}
 
-      <IssueCardSubtasks issueId={issue.id} maps={maps} onOpen={onOpen} />
-      <IssueCardLinks links={issue.links} maps={maps} onOpen={onOpen} />
+      <IssueCardSubtasks
+        issueId={issue.id}
+        maps={maps}
+        showSource={has('source')}
+        onOpen={onOpen}
+      />
+      <IssueCardLinks links={issue.links} maps={maps} showSource={has('source')} onOpen={onOpen} />
     </>
   );
-}
+});

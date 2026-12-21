@@ -12,6 +12,14 @@ export const fa: EmailLocaleTexts = {
     manager: 'مدیر',
     member: 'عضو',
   },
+  events: {
+    assigned: '{actor} تسک را به شما ارجاع داد',
+    mentioned: '{actor} شما را منشن کرد',
+    commented: '{actor} دیدگاه داد',
+    stateChanged: '{actor} وضعیت را از {from} به {to} تغییر داد',
+    stateChangedPlain: '{actor} وضعیت را تغییر داد',
+    reacted: '{actor} با {emoji} به دیدگاه شما واکنش نشان داد',
+  },
   templates: {
     reset: {
       subject: 'بازنشانی گذرواژه',
@@ -29,14 +37,24 @@ export const fa: EmailLocaleTexts = {
       button: 'ورود',
     },
     inviteProject: {
-      subject: "شما به {project} در It's a Plan دعوت شده‌اید",
+      subject: 'شما به {project} در {site_name} دعوت شده‌اید',
       body: `{inviter} شما را با نقش {role} به {project} دعوت کرده است.\n\n${INVITE_NEXT}`,
       button: 'باز کردن دعوت‌نامه',
     },
     inviteTeam: {
-      subject: "شما به {team} در It's a Plan دعوت شده‌اید",
+      subject: 'شما به {team} در {site_name} دعوت شده‌اید',
       body: `{inviter} شما را با نقش {role} به تیم {team} دعوت کرده است.\n\n${INVITE_NEXT}`,
       button: 'باز کردن دعوت‌نامه',
+    },
+    joinRequested: {
+      subject: '{requester} درخواست پیوستن به {workspace} دارد',
+      body: '{requester} درخواست پیوستن به فضای کار {workspace} در {site_name} را دارد.\n\nاین فرد را به یک پروژه اضافه کنید یا درخواست را در صندوق ورودی رد کنید.',
+      button: 'باز کردن درخواست',
+    },
+    joinAccepted: {
+      subject: 'شما به {workspace} اضافه شدید',
+      body: '{actor} درخواست شما برای پیوستن به فضای کار {workspace} را پذیرفت و شما را با نقش {role} به پروژه {project} اضافه کرد.',
+      button: 'باز کردن پروژه',
     },
     assigned: {
       subject: '{ref}: به شما واگذار شد',
@@ -74,8 +92,8 @@ export const fa: EmailLocaleTexts = {
       button: 'باز کردن سند',
     },
     test: {
-      subject: "آزمایش ایمیل It's a Plan",
-      body: "اگر این را می‌خوانید، ایمیل It's a Plan کار می‌کند.",
+      subject: 'آزمایش ایمیل {site_name}',
+      body: 'اگر این را می‌خوانید، ایمیل {site_name} کار می‌کند.',
       button: '',
     },
   },

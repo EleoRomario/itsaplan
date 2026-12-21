@@ -12,6 +12,14 @@ export const tr: EmailLocaleTexts = {
     manager: 'yönetici',
     member: 'üye',
   },
+  events: {
+    assigned: '{actor} bu işi size atadı',
+    mentioned: '{actor} sizden bahsetti',
+    commented: '{actor} bir yorum yaptı',
+    stateChanged: '{actor} durumu {from} değerinden {to} değerine değiştirdi',
+    stateChangedPlain: '{actor} durumu değiştirdi',
+    reacted: '{actor}, yorumunuza {emoji} ile tepki verdi',
+  },
   templates: {
     reset: {
       subject: 'Şifrenizi sıfırlayın',
@@ -29,14 +37,24 @@ export const tr: EmailLocaleTexts = {
       button: 'Giriş yap',
     },
     inviteProject: {
-      subject: "It's a Plan üzerinde {project} için davet edildiniz",
+      subject: '{site_name} üzerinde {project} için davet edildiniz',
       body: `{inviter} sizi {role} rolüyle {project} projesine davet etti.\n\n${INVITE_NEXT}`,
       button: 'Daveti aç',
     },
     inviteTeam: {
-      subject: "It's a Plan üzerinde {team} için davet edildiniz",
+      subject: '{site_name} üzerinde {team} için davet edildiniz',
       body: `{inviter} sizi {role} rolüyle {team} ekibine davet etti.\n\n${INVITE_NEXT}`,
       button: 'Daveti aç',
+    },
+    joinRequested: {
+      subject: '{requester}, {workspace} alanına katılmak istiyor',
+      body: '{requester}, {site_name} üzerindeki {workspace} çalışma alanına katılmak istiyor.\n\nBu kişiyi bir projeye ekleyin veya isteği gelen kutunuzda reddedin.',
+      button: 'İsteği aç',
+    },
+    joinAccepted: {
+      subject: '{workspace} alanına eklendiniz',
+      body: '{actor}, {workspace} çalışma alanına katılma isteğinizi kabul etti ve sizi {role} rolüyle {project} projesine ekledi.',
+      button: 'Projeyi aç',
     },
     assigned: {
       subject: '{ref}: size atandı',
@@ -74,8 +92,8 @@ export const tr: EmailLocaleTexts = {
       button: 'Belgeyi aç',
     },
     test: {
-      subject: "It's a Plan e-posta testi",
-      body: "Bunu okuyabiliyorsanız It's a Plan e-postaları çalışıyor.",
+      subject: '{site_name} e-posta testi',
+      body: 'Bunu okuyabiliyorsanız {site_name} e-postaları çalışıyor.',
       button: '',
     },
   },

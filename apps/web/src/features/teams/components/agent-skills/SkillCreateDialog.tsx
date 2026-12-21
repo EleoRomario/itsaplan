@@ -154,7 +154,8 @@ export function SkillCreateDialog({
     setBusy(true);
     try {
       const input: NewSkillInput = { source, name: name.trim() || null, markdown };
-      onCreated?.([await create.mutateAsync(input)]);
+      const skill = await create.mutateAsync(input);
+      onCreated?.([skill]);
       onClose();
     } catch {
       setBusy(false);
@@ -249,9 +250,7 @@ export function SkillCreateDialog({
                         {c.description}
                       </div>
                     )}
-                    {c.subpath && (
-                      <div className="text-xs text-muted-foreground/70">{c.subpath}</div>
-                    )}
+                    {c.subpath && <div className="text-xs text-subtle-foreground">{c.subpath}</div>}
                   </div>
                 </label>
               ))

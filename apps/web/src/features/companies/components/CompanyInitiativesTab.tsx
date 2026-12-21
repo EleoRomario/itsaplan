@@ -4,6 +4,7 @@ import Link from 'next/link';
 import { Target } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 import type { CompanyInitiativeItem } from '@/lib/api/endpoints/companies';
+import { useWorkspaceSlug } from '@/hooks/useWorkspaceSlug';
 import { initiativePath } from '@/utils/paths';
 import { Badge } from '@/components/ui/badge';
 
@@ -14,6 +15,7 @@ export default function CompanyInitiativesTab({
   initiatives: CompanyInitiativeItem[];
   isLoading: boolean;
 }) {
+  const ws = useWorkspaceSlug();
   const t = useTranslations('companies');
 
   if (isLoading) {
@@ -36,7 +38,7 @@ export default function CompanyInitiativesTab({
         return (
           <Link
             key={item.id}
-            href={initiativePath(item.projectRef, item.id)}
+            href={initiativePath(ws, item.projectRef, item.id)}
             className="flex items-center justify-between gap-3 p-3 text-xs hover:bg-muted/40"
           >
             <div className="min-w-0 space-y-0.5">

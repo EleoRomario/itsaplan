@@ -12,6 +12,14 @@ export const uk: EmailLocaleTexts = {
     manager: 'менеджер',
     member: 'учасник',
   },
+  events: {
+    assigned: '{actor} призначив(ла) задачу вам',
+    mentioned: '{actor} згадав(ла) вас',
+    commented: '{actor} залишив(ла) коментар',
+    stateChanged: '{actor} змінив(ла) статус з {from} на {to}',
+    stateChangedPlain: '{actor} змінив(ла) статус',
+    reacted: '{actor}: реакція {emoji} на ваш коментар',
+  },
   templates: {
     reset: {
       subject: 'Скидання пароля',
@@ -29,14 +37,24 @@ export const uk: EmailLocaleTexts = {
       button: 'Увійти',
     },
     inviteProject: {
-      subject: "Запрошення до {project} в It's a Plan",
+      subject: 'Запрошення до {project} в {site_name}',
       body: `{inviter} запрошує вас до проєкту {project} з роллю {role}.\n\n${INVITE_NEXT}`,
       button: 'Відкрити запрошення',
     },
     inviteTeam: {
-      subject: "Запрошення до команди {team} в It's a Plan",
+      subject: 'Запрошення до команди {team} в {site_name}',
       body: `{inviter} запрошує вас до команди {team} з роллю {role}.\n\n${INVITE_NEXT}`,
       button: 'Відкрити запрошення',
+    },
+    joinRequested: {
+      subject: '{requester} просить додати до {workspace}',
+      body: '{requester} просить додати до воркспейсу {workspace} в {site_name}.\n\nДодайте людину до проєкту або відхиліть запит у вхідних.',
+      button: 'Відкрити запит',
+    },
+    joinAccepted: {
+      subject: 'Вас додали до {workspace}',
+      body: '{actor}: ваш запит на вступ до воркспейсу {workspace} прийнято. Вас додали до проєкту {project} з роллю {role}.',
+      button: 'Відкрити проєкт',
     },
     assigned: {
       subject: '{ref}: призначено вам',
@@ -74,8 +92,8 @@ export const uk: EmailLocaleTexts = {
       button: 'Відкрити документ',
     },
     test: {
-      subject: "Перевірка пошти It's a Plan",
-      body: "Якщо ви це читаєте, пошта з It's a Plan працює.",
+      subject: 'Перевірка пошти {site_name}',
+      body: 'Якщо ви це читаєте, пошта з {site_name} працює.',
       button: '',
     },
   },

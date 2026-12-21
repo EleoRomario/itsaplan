@@ -27,6 +27,7 @@ import {
   useLookupSunatMutation,
 } from '@/services/companies.service';
 import { useMembersQuery } from '@/services/members.service';
+import { useWorkspaceSlug } from '@/hooks/useWorkspaceSlug';
 import { companyDetailPath } from '@/utils/paths';
 import {
   COMPANY_CODE_MAX_LENGTH,
@@ -57,6 +58,7 @@ import {
 } from '@/components/ui/select';
 
 export default function CompaniesPage() {
+  const ws = useWorkspaceSlug();
   const t = useTranslations('companies');
   const { project } = useShell();
   const { data: session } = useSession();
@@ -326,7 +328,7 @@ export default function CompaniesPage() {
               return (
                 <Link
                   key={c.id}
-                  href={companyDetailPath(projectKey, c.id)}
+                  href={companyDetailPath(ws, projectKey, c.id)}
                   className={`group relative flex flex-col justify-between rounded-lg border p-4 transition-all hover:shadow-sm ${
                     c.isBlacklisted
                       ? 'border-destructive/40 bg-destructive/5 hover:border-destructive'

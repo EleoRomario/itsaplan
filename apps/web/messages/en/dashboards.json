@@ -33,8 +33,13 @@
   "removeWidget": "Remove widget",
   "lastDays": "Last {days} days",
   "showRows": "Show {count}",
+  "currentCycle": "Current cycle",
+  "noActiveCycle": "No active cycle.",
+  "cycleEmpty": "No issues in this cycle yet.",
+  "cyclesOff": "Cycles are off in this project.",
   "widgetGroups": {
     "issues": "Issues",
+    "cycles": "Cycles",
     "agents": "AI agents & webhooks"
   },
   "widgets": {
@@ -82,6 +87,18 @@
       "label": "Agent workload",
       "description": "For each agent: open delegated issues and successful runs"
     },
+    "velocity": {
+      "label": "Velocity",
+      "description": "Issues planned and done in the last finished cycles"
+    },
+    "cycle_people": {
+      "label": "People in the cycle",
+      "description": "Progress in the current cycle by person or label"
+    },
+    "cycle_time": {
+      "label": "Time in columns",
+      "description": "How long the current cycle's done issues spent in each column"
+    },
     "project_progress": {
       "label": "Project progress",
       "description": "Task completion percentage and state breakdown over time"
@@ -109,6 +126,7 @@
   },
   "breakdown": {
     "empty": "No issues yet.",
+    "wholeProject": "Whole project",
     "by": {
       "status": "State",
       "priority": "Priority",
@@ -253,6 +271,7 @@
   },
   "agentWorkload": {
     "empty": "No agents in this project.",
+    "emptySeveral": "No agents in these projects.",
     "agent": "Agent",
     "delegated": "Delegated",
     "runs": "Runs",
@@ -267,6 +286,22 @@
     "inProgress": "In progress",
     "backlog": "Backlog",
     "unassigned": "Unassigned"
+  },
+  "allProjects": "All projects",
+  "home": {
+    "emptyTitle": "No dashboards yet",
+    "emptyDescription": "A dashboard here counts the work of several teams and projects together.",
+    "namePlaceholder": "Company overview",
+    "settings": "Dashboard settings",
+    "create": "Create dashboard",
+    "created": "Dashboard created",
+    "saved": "Dashboard saved",
+    "delete": "Delete dashboard",
+    "deleteTitle": "Delete dashboard?",
+    "deleteText": "“{name}” is deleted for everyone who sees it. Its projects stay as they are.",
+    "deleted": "Dashboard deleted",
+    "noProjectsTitle": "No projects to show",
+    "noProjectsDescription": "You do not have access to dashboards in any of its projects."
   },
   "projectProgress": {
     "taskProgress": "Task progress",

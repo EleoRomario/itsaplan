@@ -2,7 +2,6 @@
 
 import { useState } from 'react';
 import Link from 'next/link';
-import { useRouter } from 'next/navigation';
 import {
   AlertTriangle,
   User,
@@ -36,7 +35,8 @@ import {
   useDeleteCompanyAttachmentMutation,
 } from '@/services/companies.service';
 import { useMembersQuery } from '@/services/members.service';
-import { companiesPath, projectPath } from '@/utils/paths';
+import { useWorkspaceSlug } from '@/hooks/useWorkspaceSlug';
+import { companiesPath } from '@/utils/paths';
 import { COMPANY_CODE_MAX_LENGTH, normalizeCompanyCode } from '@/utils/companyCode';
 import SectionPageView from '@/components/common/page/SectionPageView';
 import NewProjectModal from '@/components/layout/NewProjectModal';
@@ -64,8 +64,8 @@ import {
 } from '@/components/ui/select';
 
 export default function CompanyDetailPage({ companyId }: { companyId: number }) {
+  const ws = useWorkspaceSlug();
   const t = useTranslations('companies');
-  const router = useRouter();
   const { project } = useShell();
   const { isAdmin } = usePermissions(project);
   const projectKey = project?.project.ref ?? '';
@@ -193,7 +193,7 @@ export default function CompanyDetailPage({ companyId }: { companyId: number }) 
       wide
       actions={
         <div className="flex items-center gap-2">
-          <Link href={companiesPath(projectKey)}>
+          <Link href={companiesPath(ws, projectKey)}>
             <Button variant="outline" size="sm" className="gap-1.5">
               <ArrowLeft className="h-4 w-4" />
               {t('title')}
@@ -837,10 +837,6 @@ export default function CompanyDetailPage({ companyId }: { companyId: number }) 
             ownerUserId: company.ownerUserId,
           }}
           onClose={() => setNewProjectOpen(false)}
-          onCreated={(ref) => {
-            setNewProjectOpen(false);
-            router.push(projectPath(ref));
-          }}
         />
       )}
     </SectionPageView>

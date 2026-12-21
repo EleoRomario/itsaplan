@@ -58,9 +58,16 @@ export function SettingsFormsEditor({
   onSave: () => Promise<void>;
   onCancelEdit: () => void;
 }) {
-  const t = useTranslations('sections.previews.forms');
+  const t = useTranslations('settings.forms');
+  const tPreview = useTranslations('sections.previews.forms');
   const tSettings = useTranslations('settings.forms');
   const tCommon = useTranslations('common');
+  const tabLabel: Record<(typeof TABS)[number], string> = {
+    form: tSettings('title'),
+    questions: tSettings('questions'),
+    issue: tSettings('issueType'),
+    design: tSettings('description'),
+  };
   const [activeTab, setActiveTab] = useState<string>('questions');
 
   const questions = form.questions ?? [];
@@ -108,7 +115,7 @@ export function SettingsFormsEditor({
           <TabsList variant="line">
             {TABS.map((tab) => (
               <TabsTrigger key={tab} value={tab}>
-                {t(`tabs.${tab}`)}
+                {tabLabel[tab]}
               </TabsTrigger>
             ))}
           </TabsList>
@@ -329,7 +336,7 @@ export function SettingsFormsEditor({
         {/* Right Side: Live Interactive Preview */}
         <div className="hidden min-w-0 flex-col border-s ps-6 md:flex">
           <span className="flex h-9 items-center text-xs font-semibold tracking-wider text-muted-foreground uppercase">
-            {t('preview')}
+            {tSettings('title')}
           </span>
           <div className="mt-2 space-y-5 rounded-lg border border-border/70 bg-card p-6 shadow-sm">
             <div className="space-y-1 border-b border-border/50 pb-3">
@@ -349,14 +356,14 @@ export function SettingsFormsEditor({
             <div className="space-y-3">
               <div className="space-y-1">
                 <div className="text-xs font-medium text-foreground">
-                  {t('name')} <span className="text-destructive">*</span>
+                  {tPreview('name')} <span className="text-destructive">*</span>
                 </div>
                 <Input disabled placeholder="Nombre completo" className="h-8 bg-muted/30 text-xs" />
               </div>
 
               <div className="space-y-1">
                 <div className="text-xs font-medium text-foreground">
-                  {t('email')} <span className="text-destructive">*</span>
+                  {tPreview('email')} <span className="text-destructive">*</span>
                 </div>
                 <Input
                   disabled

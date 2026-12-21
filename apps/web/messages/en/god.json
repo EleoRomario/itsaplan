@@ -69,16 +69,9 @@
     "deleteHint": "Issues and comments stay, with the author unassigned.",
     "deleteTitle": "Delete account",
     "deleteConfirm": "Delete account",
-    "deleteConfirmWithProjects": "{count, plural, one {Delete account and project} other {Delete account and projects}}",
     "deleteMessage": "<strong>{name}</strong> loses access to this instance. Issues and comments they wrote stay, with the author unassigned. This cannot be undone.",
-    "deleteWorkspaceNote": "A workspace this account owns is deleted with it while it has no projects or AI agents. Otherwise it passes to you, with everything the account owned alone in it.",
-    "soleOwnerTitle": "{count, plural, one {Only owner of a project} other {Only owner of # projects}}",
-    "soleOwnerHint": "{count, plural, one {Once the account is gone, nobody can manage it.} other {Once the account is gone, nobody can manage them.}}",
-    "deleteWithProjects": "{count, plural, one {Delete the project with the account} other {Delete the projects with the account}}",
-    "deleteWithProjectsOn": "Everything inside goes too.",
-    "deleteWithProjectsOff": "Or cancel and add a second owner first.",
-    "deleted": "Account deleted",
-    "deletedWithProjects": "Account and its projects deleted"
+    "deleteWorkspaceNote": "A workspace this account owns is deleted with it while it has no projects or AI agents. Otherwise it passes to you, with everything the account owned alone in it. In other workspaces, the teams and projects it owned alone pass to the owner of the workspace.",
+    "deleted": "Account deleted"
   },
   "projects": {
     "empty": "No projects match this search.",
@@ -193,6 +186,7 @@
     "workspaces": "Workspaces",
     "personalWorkspaces": "Personal workspaces",
     "personalWorkspacesHint": "Each person gets a workspace of their own, named after them. Off, new accounts get none, and people work only in workspaces they are added to. Existing workspaces stay.",
+    "personalWorkspacesLocked": "New accounts get no workspace of their own and work in the teams they are invited to. Workspaces that exist stay. A workspace for each person is available in It's a Plan Pro.",
     "invites": "Invites",
     "inviteSearch": "Suggest people when inviting",
     "inviteSearchHint": "Team owners and managers can find accounts from every workspace by name or email. Matches appear as they type in the invite dialog. Off, they enter the full address.",
@@ -214,6 +208,7 @@
     "apiKeysSaved": "API key settings saved",
     "keyRequestsPerMinute": "Requests per minute",
     "keyRequestsPerMinuteHint": "How many requests one key can send per minute, MCP tool calls included. Each API replica counts on its own. 0 sets no limit.",
+    "keyRequestsPerMinuteHintCapped": "How many requests one key can send per minute, MCP tool calls included, up to {max}. Each API replica counts on its own. 0 leaves the limit at {max}.",
     "keyRequestsPerMinuteInvalid": "Enter a whole number from 0 to {max}.",
     "agents": "Agents",
     "agentsSaved": "Agent settings saved",
@@ -285,7 +280,28 @@
     "emailRateLimitHint": "Per minute, for password reset and email confirmation messages.",
     "magicLinkRateLimit": "Sign-in link requests",
     "magicLinkRateLimitHint": "Per minute, for requesting and opening sign-in links.",
-    "signInLimitInvalid": "Enter a whole number from 1 to {max}."
+    "signInLimitInvalid": "Enter a whole number from 1 to {max}.",
+    "autoJoin": {
+      "title": "New accounts",
+      "hint": "An account made without an invitation. It joins at sign-up, or once its email is confirmed where confirmation is required.",
+      "mode": "Without an invitation",
+      "modeHint": "The account asks a workspace owner to add it, or joins a team on its own.",
+      "request": "Asks to join",
+      "auto": "Joins a team",
+      "noTeams": "Create a team first.",
+      "team": "Team",
+      "teamHint": "The team the account joins.",
+      "rank": "Rank in the team",
+      "rankHint": "A manager creates projects in the team.",
+      "member": "Member",
+      "manager": "Manager",
+      "project": "Project",
+      "projectHint": "A project of the team the account joins too.",
+      "noProject": "No project",
+      "role": "Role in the project",
+      "roleHint": "What the account may do in the project.",
+      "defaultRole": "Default role"
+    }
   },
   "hotkeys": {
     "saved": "Keyboard shortcuts saved"
@@ -295,7 +311,7 @@
     "fileSize": "File size",
     "fileSizeHint": "The largest single file an upload may carry. A bigger file is refused before it is stored.",
     "attachmentMb": "Attachment size (MB)",
-    "attachmentHint": "Applies to issue attachments, files pasted into a description, and attachments added by agents.",
+    "attachmentHint": "Applies to issue attachments, files pasted into a description, and files agents add or open. A .xlsx or .docx file may not unpack to more than this either.",
     "avatarMb": "Avatar size (MB)",
     "avatarHint": "The profile picture people upload for their account.",
     "mimeTypes": "Accepted attachment types",
@@ -416,6 +432,12 @@
     "appConfigured": "When on, members can connect their Slack account in their notification settings.",
     "appMissing": "Add the bot token, client ID and client secret to turn the app on."
   },
+  "discord": {
+    "saved": "Discord settings saved",
+    "app": "Discord application",
+    "appConfigured": "When on, members can connect their Discord account in their notification settings.",
+    "appMissing": "Add the bot token and client secret to turn the application on."
+  },
   "email": {
     "saved": "Email provider saved",
     "provider": "Email provider",
@@ -520,6 +542,12 @@
       "inviteTeam": {
         "name": "Team invitation"
       },
+      "joinRequested": {
+        "name": "Request to join"
+      },
+      "joinAccepted": {
+        "name": "Request to join accepted"
+      },
       "assigned": {
         "name": "Issue assigned"
       },
@@ -566,7 +594,10 @@
       "inviter": "Who sent the invitation",
       "project": "Project name",
       "team": "Team name",
-      "role": "Role after joining"
+      "requester": "Requester's email",
+      "workspace": "Workspace name",
+      "role": "Role after joining",
+      "site_name": "Instance name"
     }
   },
   "authProvider": {

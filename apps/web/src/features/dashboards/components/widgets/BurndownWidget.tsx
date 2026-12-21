@@ -12,6 +12,7 @@ import {
   ChartTooltipContent,
   type ChartConfig,
 } from '@/components/ui/chart';
+import type { AnalyticsSource } from '@/lib/api/endpoints/analytics';
 import { useBurnupQuery } from '../../services/analytics.service';
 
 const LINE_COLOR = {
@@ -21,16 +22,16 @@ const LINE_COLOR = {
 
 // Remaining open work over time compared against a linear ideal burndown line.
 export default function BurndownWidget({
-  projectKey,
+  source,
   config,
 }: {
-  projectKey: string;
+  source: AnalyticsSource;
   config: WidgetConfig;
 }) {
   const t = useTranslations('dashboards.burndown');
   const tDashboards = useTranslations('dashboards');
   const days = config.days ?? 30;
-  const { data, isLoading } = useBurnupQuery(projectKey, {
+  const { data, isLoading } = useBurnupQuery(source, {
     days,
     initiativeId: null,
     forecastWeeks: 4,

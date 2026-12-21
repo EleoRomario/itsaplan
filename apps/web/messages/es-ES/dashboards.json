@@ -33,8 +33,13 @@
   "removeWidget": "Quitar widget",
   "lastDays": "Últimos {days} días",
   "showRows": "Mostrar {count}",
+  "currentCycle": "Ciclo actual",
+  "noActiveCycle": "No hay ningún ciclo activo.",
+  "cycleEmpty": "Aún no hay incidencias en este ciclo.",
+  "cyclesOff": "Los ciclos están desactivados en este proyecto.",
   "widgetGroups": {
     "issues": "Tickets",
+    "cycles": "Ciclos",
     "agents": "Agentes de IA y webhooks"
   },
   "widgets": {
@@ -82,6 +87,18 @@
       "label": "Carga del agente",
       "description": "Por agente: tickets delegados abiertos y ejecuciones con éxito"
     },
+    "velocity": {
+      "label": "Velocidad",
+      "description": "Tickets planificados y completados en los últimos ciclos terminados"
+    },
+    "cycle_people": {
+      "label": "Personas del ciclo",
+      "description": "Progreso del ciclo actual por persona o etiqueta"
+    },
+    "cycle_time": {
+      "label": "Tiempo en columnas",
+      "description": "Cuánto tiempo pasaron los tickets completados del ciclo actual en cada columna"
+    },
     "project_progress": {
       "label": "Avance del proyecto",
       "description": "Porcentaje de progreso de tareas y evolución por estado en el tiempo"
@@ -109,6 +126,7 @@
   },
   "breakdown": {
     "empty": "Todavía no hay tickets.",
+    "wholeProject": "Todo el proyecto",
     "by": {
       "status": "Estado",
       "priority": "Prioridad",
@@ -253,6 +271,7 @@
   },
   "agentWorkload": {
     "empty": "No hay agentes en este proyecto.",
+    "emptySeveral": "No hay agentes en estos proyectos.",
     "agent": "Agente",
     "delegated": "Delegadas",
     "runs": "Ejecuciones",
@@ -267,6 +286,22 @@
     "inProgress": "En curso",
     "backlog": "Pila de trabajo",
     "unassigned": "Sin asignar"
+  },
+  "allProjects": "Todos los proyectos",
+  "home": {
+    "emptyTitle": "Aún no hay paneles",
+    "emptyDescription": "Un panel reúne aquí los datos de varios equipos y proyectos.",
+    "namePlaceholder": "Resumen de la empresa",
+    "settings": "Ajustes del panel",
+    "create": "Crear panel",
+    "created": "Panel creado",
+    "saved": "Panel guardado",
+    "delete": "Eliminar panel",
+    "deleteTitle": "¿Eliminar el panel?",
+    "deleteText": "«{name}» se elimina para todos los que lo ven. Sus proyectos no cambian.",
+    "deleted": "Panel eliminado",
+    "noProjectsTitle": "No hay proyectos que mostrar",
+    "noProjectsDescription": "No tienes acceso a los paneles en ninguno de sus proyectos."
   },
   "projectProgress": {
     "taskProgress": "Progreso de tareas",

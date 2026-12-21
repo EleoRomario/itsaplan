@@ -33,8 +33,13 @@
   "removeWidget": "حذف ویجت",
   "lastDays": "{days} روز اخیر",
   "showRows": "نمایش {count}",
+  "currentCycle": "سیکل جاری",
+  "noActiveCycle": "سیکل فعالی وجود ندارد.",
+  "cycleEmpty": "هنوز هیچ کاری در این چرخه نیست.",
+  "cyclesOff": "سیکل‌ها در این پروژه غیرفعال هستند.",
   "widgetGroups": {
     "issues": "تسک‌ها",
+    "cycles": "سیکل‌ها",
     "agents": "ایجنت‌های AI و وب‌هوک‌ها"
   },
   "widgets": {
@@ -82,6 +87,18 @@
       "label": "بار کاری ایجنت",
       "description": "برای هر ایجنت: تسک‌های باز واگذارشده و اجراهای موفق"
     },
+    "velocity": {
+      "label": "سرعت",
+      "description": "تسک‌های برنامه‌ریزی‌شده و انجام‌شده در آخرین سیکل‌های تمام‌شده"
+    },
+    "cycle_people": {
+      "label": "افراد در سیکل",
+      "description": "پیشرفت سیکل جاری بر اساس فرد یا برچسب"
+    },
+    "cycle_time": {
+      "label": "زمان در ستون‌ها",
+      "description": "مدتی که تسک‌های انجام‌شدهٔ سیکل جاری در هر ستون ماندند"
+    },
     "project_progress": {
       "label": "Project progress",
       "description": "Task completion percentage and state breakdown over time"
@@ -109,6 +126,7 @@
   },
   "breakdown": {
     "empty": "هنوز تسکی وجود ندارد.",
+    "wholeProject": "کل پروژه",
     "by": {
       "status": "وضعیت",
       "priority": "اولویت",
@@ -253,6 +271,7 @@
   },
   "agentWorkload": {
     "empty": "هیچ ایجنتی در این پروژه نیست.",
+    "emptySeveral": "هیچ ایجنتی در این پروژه‌ها نیست.",
     "agent": "ایجنت",
     "delegated": "واگذارشده",
     "runs": "اجراها",
@@ -267,6 +286,22 @@
     "inProgress": "در حال انجام",
     "backlog": "بک‌لاگ",
     "unassigned": "بدون مسئول"
+  },
+  "allProjects": "همه پروژه‌ها",
+  "home": {
+    "emptyTitle": "هنوز داشبوردی نیست",
+    "emptyDescription": "داشبورد اینجا آمار چند تیم و پروژه را با هم نشان می‌دهد.",
+    "namePlaceholder": "نمای کلی شرکت",
+    "settings": "تنظیمات داشبورد",
+    "create": "ساخت داشبورد",
+    "created": "داشبورد ساخته شد",
+    "saved": "داشبورد ذخیره شد",
+    "delete": "حذف داشبورد",
+    "deleteTitle": "داشبورد حذف شود؟",
+    "deleteText": "«{name}» برای همه کسانی که آن را می‌بینند حذف می‌شود. پروژه‌های آن تغییری نمی‌کنند.",
+    "deleted": "داشبورد حذف شد",
+    "noProjectsTitle": "پروژه‌ای برای نمایش نیست",
+    "noProjectsDescription": "در هیچ‌یک از پروژه‌های آن به داشبوردها دسترسی ندارید."
   },
   "projectProgress": {
     "taskProgress": "Task progress",

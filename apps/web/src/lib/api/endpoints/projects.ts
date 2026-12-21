@@ -17,8 +17,11 @@ export interface Project {
   id: number;
   teamId: number;
   teamName: string;
+  teamImage: string | null;
   // The team's slug, or its id while it has none.
   teamRef: string;
+  // The workspace's slug: the project's pages sit under it.
+  workspaceSlug: string;
   key: string;
   // "<teamRef>.<key>": how the API and the app's paths name the project. The key
   // alone is unique only within the team.
@@ -32,6 +35,8 @@ export interface Project {
   // scoped to this project needs both.
   mcpEnabled: boolean;
   teamMcpEnabled: boolean;
+  // The team plans in team cycles: the project plans into those and creates none.
+  teamCycles: boolean;
   // The optional sections, toggled by an owner in Settings -> General. Read through
   // useProjectFeatures, which hides the navigation and the section itself.
   initiativesEnabled: boolean;
@@ -55,6 +60,9 @@ export interface Project {
   // Whether members log the time they spend on the issues, set in the same place.
   // Independent of the time estimate.
   timeLoggingEnabled: boolean;
+  // Set in the same place. The API refuses a move into a completed column while a
+  // checklist item is open, with code checklist_open.
+  requireClosedChecklists: boolean;
   archivedAt: string | null;
   createdAt: string;
   // Latest work-item activity or comment, present on the project list response.
@@ -130,8 +138,10 @@ export interface ProjectScaffold {
 // The scaffold composed with its issues and the project's unfinished cycles, as
 // the Shell assembles it and passes it down. Downstream reads project.issues off
 // this composite. `plannedCycles` is empty while the Cycles section is off and on a
-// public share (whose bundle carries no cycle list).
-export type ProjectDetail = ProjectScaffold & BoardIssues & { plannedCycles: CycleOption[] };
+// public share (whose bundle carries no cycle list). `merged` holds the projects a board
+// shows as one (see utils/mergedProjects).
+export type ProjectDetail = ProjectScaffold &
+  BoardIssues & { plannedCycles: CycleOption[]; merged?: { projects: ProjectDetail[] } };
 
 // The instance upload limits. Readable by any signed-in user, because the upload UI
 // states them before a file is picked; only god mode can change them.
@@ -191,3 +201,18 @@ export const getProject = (projectKey: string, signal?: AbortSignal) =>
 // The board's issues and their relations.
 export const getBoardIssues = (projectKey: string) =>
   request<BoardIssues>(`/projects/${projectKey}/issues/board`);
+
+// Which projects getProjectsWorkItems loads: a board's by id, or projects opened by their
+// address by ref. By id, a project the caller may not read work items in, or an archived one,
+// is left out; for a Home dashboard (`section`) it is one whose dashboards they may not read.
+// By ref, each answers as getProject does, and a role without work items gets the
+// setup with no issues.
+export type WorkItemsSelect = { ids: number[]; section?: 'dashboards' } | { refs: string[] };
+
+// The setup, board issues and planned cycles of several projects in one call.
+export const getProjectsWorkItems = (select: WorkItemsSelect) =>
+  request<ProjectDetail[]>(
+    'ids' in select
+      ? `/projects/work-items?ids=${select.ids.join(',')}${select.section ? `&section=${select.section}` : ''}`
+      : `/projects/work-items?refs=${select.refs.map(encodeURIComponent).join(',')}`,
+  );

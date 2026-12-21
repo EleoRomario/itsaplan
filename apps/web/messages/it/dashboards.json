@@ -33,8 +33,13 @@
   "removeWidget": "Rimuovi widget",
   "lastDays": "Ultimi {days} giorni",
   "showRows": "Mostra {count}",
+  "currentCycle": "Ciclo attuale",
+  "noActiveCycle": "Nessun ciclo attivo.",
+  "cycleEmpty": "Ancora nessuna issue in questo ciclo.",
+  "cyclesOff": "I cicli sono disattivati in questo progetto.",
   "widgetGroups": {
     "issues": "Issue",
+    "cycles": "Cicli",
     "agents": "Agenti AI e webhooks"
   },
   "widgets": {
@@ -82,6 +87,18 @@
       "label": "Carico degli agenti",
       "description": "Per ogni agente: issue delegate aperte ed esecuzioni riuscite"
     },
+    "velocity": {
+      "label": "Velocità",
+      "description": "Issue pianificate e completate negli ultimi cicli conclusi"
+    },
+    "cycle_people": {
+      "label": "Persone nel ciclo",
+      "description": "Avanzamento del ciclo attuale per persona o etichetta"
+    },
+    "cycle_time": {
+      "label": "Tempo nelle colonne",
+      "description": "Quanto tempo le issue completate del ciclo attuale sono rimaste in ogni colonna"
+    },
     "project_progress": {
       "label": "Project progress",
       "description": "Task completion percentage and state breakdown over time"
@@ -109,6 +126,7 @@
   },
   "breakdown": {
     "empty": "Nessuna issue.",
+    "wholeProject": "Progetto intero",
     "by": {
       "status": "Stato",
       "priority": "Priorità",
@@ -253,6 +271,7 @@
   },
   "agentWorkload": {
     "empty": "Nessun agente in questo progetto.",
+    "emptySeveral": "Nessun agente in questi progetti.",
     "agent": "Agente",
     "delegated": "Delegate",
     "runs": "Esecuzioni",
@@ -267,6 +286,22 @@
     "inProgress": "In corso",
     "backlog": "Backlog",
     "unassigned": "Non assegnate"
+  },
+  "allProjects": "Tutti i progetti",
+  "home": {
+    "emptyTitle": "Ancora nessuna dashboard",
+    "emptyDescription": "Una dashboard qui riunisce i numeri di più team e progetti.",
+    "namePlaceholder": "Panoramica aziendale",
+    "settings": "Impostazioni della dashboard",
+    "create": "Crea dashboard",
+    "created": "Dashboard creata",
+    "saved": "Dashboard salvata",
+    "delete": "Elimina dashboard",
+    "deleteTitle": "Eliminare la dashboard?",
+    "deleteText": "«{name}» viene eliminata per tutti quelli che la vedono. I suoi progetti restano invariati.",
+    "deleted": "Dashboard eliminata",
+    "noProjectsTitle": "Nessun progetto da mostrare",
+    "noProjectsDescription": "Non hai accesso alle dashboard in nessuno dei suoi progetti."
   },
   "projectProgress": {
     "taskProgress": "Task progress",

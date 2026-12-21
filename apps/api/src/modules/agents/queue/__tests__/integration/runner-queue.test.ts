@@ -51,6 +51,8 @@ describe('runner queue', () => {
     expect(queued.status).toBe(200);
     expect(queued.data).toMatchObject({ total: 1, queued: 1, running: 0 });
     expect(queued.data!.items[0]).toMatchObject({
+      username: 'runner',
+      agentName: 'Runner',
       status: 'pending',
       executionState: 'queued',
       runnerState: 'never',
@@ -473,7 +475,7 @@ describe('runner queue', () => {
         },
       })
     ).data!;
-    const doc = documents({ documentId: created.id });
+    const doc = api.documents({ documentId: created.id });
     const root = (
       await doc.comments.post({
         body: 'Why?',
@@ -493,7 +495,7 @@ describe('runner queue', () => {
 
     const role = await createRole(api, 'RUN', {
       name: 'Agent editor',
-      permissions: { ai_agents: { read: true, edit: true } },
+      permissions: { ai_agents: { read: true, create: true, edit: true } },
     });
     const reader = await addProjectMember(api, 'RUN', role.data!.id);
 

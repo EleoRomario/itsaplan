@@ -33,8 +33,13 @@
   "removeWidget": "إزالة الأداة",
   "lastDays": "آخر {days} يوم",
   "showRows": "عرض {count}",
+  "currentCycle": "الدورة الحالية",
+  "noActiveCycle": "لا توجد دورة نشطة.",
+  "cycleEmpty": "لا توجد مهام في هذه الدورة بعد.",
+  "cyclesOff": "الدورات غير مفعّلة في هذا المشروع.",
   "widgetGroups": {
     "issues": "المهام",
+    "cycles": "الدورات",
     "agents": "وكلاء الذكاء الاصطناعي وخطافات الويب"
   },
   "widgets": {
@@ -82,6 +87,18 @@
       "label": "عبء عمل الوكلاء",
       "description": "لكل وكيل: المهام المفتوحة المفوَّضة له والتشغيلات الناجحة"
     },
+    "velocity": {
+      "label": "السرعة",
+      "description": "المهام المخطط لها والمنجزة في آخر الدورات المنتهية"
+    },
+    "cycle_people": {
+      "label": "الأشخاص في الدورة",
+      "description": "التقدم في الدورة الحالية حسب الشخص أو التصنيف"
+    },
+    "cycle_time": {
+      "label": "الوقت في الأعمدة",
+      "description": "المدة التي قضتها المهام المنجزة في الدورة الحالية في كل عمود"
+    },
     "project_progress": {
       "label": "Project progress",
       "description": "Task completion percentage and state breakdown over time"
@@ -109,6 +126,7 @@
   },
   "breakdown": {
     "empty": "لا توجد مهام بعد.",
+    "wholeProject": "المشروع بأكمله",
     "by": {
       "status": "الحالة",
       "priority": "الأولوية",
@@ -253,6 +271,7 @@
   },
   "agentWorkload": {
     "empty": "لا يوجد وكلاء في هذا المشروع.",
+    "emptySeveral": "لا يوجد وكلاء في هذه المشاريع.",
     "agent": "الوكيل",
     "delegated": "مفوَّضة",
     "runs": "التشغيلات",
@@ -267,6 +286,22 @@
     "inProgress": "قيد التنفيذ",
     "backlog": "قائمة الانتظار",
     "unassigned": "غير مُسندة"
+  },
+  "allProjects": "كل المشاريع",
+  "home": {
+    "emptyTitle": "لا توجد لوحات معلومات بعد",
+    "emptyDescription": "تجمع لوحة المعلومات هنا أرقام عدة فرق ومشاريع معًا.",
+    "namePlaceholder": "نظرة عامة على الشركة",
+    "settings": "إعدادات لوحة المعلومات",
+    "create": "إنشاء لوحة المعلومات",
+    "created": "أُنشئت لوحة المعلومات",
+    "saved": "حُفظت لوحة المعلومات",
+    "delete": "حذف لوحة المعلومات",
+    "deleteTitle": "حذف لوحة المعلومات؟",
+    "deleteText": "تُحذف «{name}» لدى كل من يراها. تبقى مشاريعها كما هي.",
+    "deleted": "حُذفت لوحة المعلومات",
+    "noProjectsTitle": "لا توجد مشاريع لعرضها",
+    "noProjectsDescription": "ليس لديك وصول إلى لوحات المعلومات في أي من مشاريعها."
   },
   "projectProgress": {
     "taskProgress": "Task progress",

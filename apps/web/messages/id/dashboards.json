@@ -33,8 +33,13 @@
   "removeWidget": "Hapus widget",
   "lastDays": "{days} hari terakhir",
   "showRows": "Tampilkan {count}",
+  "currentCycle": "Siklus saat ini",
+  "noActiveCycle": "Tidak ada siklus aktif.",
+  "cycleEmpty": "Belum ada isu di siklus ini.",
+  "cyclesOff": "Siklus dinonaktifkan di proyek ini.",
   "widgetGroups": {
     "issues": "Issue",
+    "cycles": "Cycle",
     "agents": "Agen AI & webhook"
   },
   "widgets": {
@@ -82,6 +87,18 @@
       "label": "Beban kerja agen",
       "description": "Per agen: issue terbuka yang didelegasikan dan eksekusi yang berhasil"
     },
+    "velocity": {
+      "label": "Velocity",
+      "description": "Issue yang direncanakan dan selesai di siklus terakhir yang sudah berakhir"
+    },
+    "cycle_people": {
+      "label": "Orang di siklus",
+      "description": "Progres siklus saat ini per orang atau label"
+    },
+    "cycle_time": {
+      "label": "Waktu di kolom",
+      "description": "Berapa lama issue yang selesai di siklus saat ini berada di setiap kolom"
+    },
     "project_progress": {
       "label": "Project progress",
       "description": "Task completion percentage and state breakdown over time"
@@ -109,6 +126,7 @@
   },
   "breakdown": {
     "empty": "Belum ada issue.",
+    "wholeProject": "Seluruh proyek",
     "by": {
       "status": "Status",
       "priority": "Prioritas",
@@ -253,6 +271,7 @@
   },
   "agentWorkload": {
     "empty": "Tidak ada agen dalam proyek ini.",
+    "emptySeveral": "Tidak ada agen dalam proyek-proyek ini.",
     "agent": "Agen",
     "delegated": "Didelegasikan",
     "runs": "Eksekusi",
@@ -267,6 +286,22 @@
     "inProgress": "Sedang dikerjakan",
     "backlog": "Backlog",
     "unassigned": "Belum ditugaskan"
+  },
+  "allProjects": "Semua proyek",
+  "home": {
+    "emptyTitle": "Belum ada dasbor",
+    "emptyDescription": "Dasbor di sini menghitung pekerjaan beberapa tim dan proyek sekaligus.",
+    "namePlaceholder": "Ringkasan perusahaan",
+    "settings": "Pengaturan dasbor",
+    "create": "Buat dasbor",
+    "created": "Dasbor dibuat",
+    "saved": "Dasbor disimpan",
+    "delete": "Hapus dasbor",
+    "deleteTitle": "Hapus dasbor?",
+    "deleteText": "“{name}” dihapus untuk semua yang melihatnya. Proyek-proyeknya tidak berubah.",
+    "deleted": "Dasbor dihapus",
+    "noProjectsTitle": "Tidak ada proyek untuk ditampilkan",
+    "noProjectsDescription": "Anda tidak memiliki akses ke dasbor di satu pun proyeknya."
   },
   "projectProgress": {
     "taskProgress": "Task progress",

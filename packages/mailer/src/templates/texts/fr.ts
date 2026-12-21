@@ -12,6 +12,14 @@ export const fr: EmailLocaleTexts = {
     manager: 'gestionnaire',
     member: 'membre',
   },
+  events: {
+    assigned: '{actor} vous a assigné le ticket',
+    mentioned: '{actor} vous a mentionné',
+    commented: '{actor} a commenté',
+    stateChanged: "{actor} a fait passer l'état de {from} à {to}",
+    stateChangedPlain: "{actor} a changé l'état",
+    reacted: '{actor} a réagi à votre commentaire avec {emoji}',
+  },
   templates: {
     reset: {
       subject: 'Réinitialisez votre mot de passe',
@@ -29,14 +37,24 @@ export const fr: EmailLocaleTexts = {
       button: 'Se connecter',
     },
     inviteProject: {
-      subject: "Vous êtes invité à {project} sur It's a Plan",
+      subject: 'Vous êtes invité à {project} sur {site_name}',
       body: `{inviter} vous invite à rejoindre {project} avec le rôle {role}.\n\n${INVITE_NEXT}`,
       button: "Ouvrir l'invitation",
     },
     inviteTeam: {
-      subject: "Vous êtes invité à {team} sur It's a Plan",
+      subject: 'Vous êtes invité à {team} sur {site_name}',
       body: `{inviter} vous invite à rejoindre l'équipe {team} avec le rôle {role}.\n\n${INVITE_NEXT}`,
       button: "Ouvrir l'invitation",
+    },
+    joinRequested: {
+      subject: '{requester} demande à rejoindre {workspace}',
+      body: "{requester} demande à rejoindre l'espace de travail {workspace} sur {site_name}.\n\nAjoutez cette personne à un projet ou refusez la demande dans votre boîte de réception.",
+      button: 'Ouvrir la demande',
+    },
+    joinAccepted: {
+      subject: "Votre demande d'accès à {workspace} est acceptée",
+      body: "{actor} a accepté votre demande d'accès à l'espace de travail {workspace} et vous a ajouté au projet {project} avec le rôle {role}.",
+      button: 'Ouvrir le projet',
     },
     assigned: {
       subject: '{ref} : vous a été assigné',
@@ -74,8 +92,8 @@ export const fr: EmailLocaleTexts = {
       button: 'Ouvrir le document',
     },
     test: {
-      subject: "Test d'e-mail It's a Plan",
-      body: "Si vous lisez ceci, l'envoi d'e-mails depuis It's a Plan fonctionne.",
+      subject: "Test d'e-mail {site_name}",
+      body: "Si vous lisez ceci, l'envoi d'e-mails depuis {site_name} fonctionne.",
       button: '',
     },
   },

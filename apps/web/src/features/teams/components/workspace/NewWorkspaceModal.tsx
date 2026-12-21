@@ -18,6 +18,7 @@ export default function NewWorkspaceModal({
   onCreated?: (workspace: Workspace) => void;
 }) {
   const t = useTranslations('teams.workspace');
+  const tCommon = useTranslations('common');
   const [name, setName] = useState('');
   const createWorkspace = useCreateWorkspace();
 
@@ -47,7 +48,7 @@ export default function NewWorkspaceModal({
           <input
             dir={name ? 'auto' : undefined}
             className="w-full bg-transparent text-lg font-semibold outline-none placeholder:text-muted-foreground"
-            placeholder={t('info.workspaceHint')}
+            placeholder={tCommon('name')}
             maxLength={60}
             value={name}
             onChange={(e) => setName(e.target.value)}

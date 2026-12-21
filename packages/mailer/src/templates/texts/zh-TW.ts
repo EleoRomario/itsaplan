@@ -11,6 +11,14 @@ export const zhTW: EmailLocaleTexts = {
     manager: '管理者',
     member: '成員',
   },
+  events: {
+    assigned: '{actor} 將工作項目指派給你',
+    mentioned: '{actor} 提及了你',
+    commented: '{actor} 發表了留言',
+    stateChanged: '{actor} 將狀態從 {from} 更改為 {to}',
+    stateChangedPlain: '{actor} 更改了狀態',
+    reacted: '{actor} 用 {emoji} 回應了你的留言',
+  },
   templates: {
     reset: {
       subject: '重設密碼',
@@ -28,14 +36,24 @@ export const zhTW: EmailLocaleTexts = {
       button: '登入',
     },
     inviteProject: {
-      subject: "你受邀加入 It's a Plan 上的 {project}",
+      subject: '你受邀加入 {site_name} 上的 {project}',
       body: `{inviter} 邀請你以 {role} 身分加入 {project}。\n\n${INVITE_NEXT}`,
       button: '開啟邀請',
     },
     inviteTeam: {
-      subject: "你受邀加入 It's a Plan 上的 {team}",
+      subject: '你受邀加入 {site_name} 上的 {team}',
       body: `{inviter} 邀請你以 {role} 身分加入團隊 {team}。\n\n${INVITE_NEXT}`,
       button: '開啟邀請',
+    },
+    joinRequested: {
+      subject: '{requester} 申請加入 {workspace}',
+      body: '{requester} 申請加入 {site_name} 上的工作區 {workspace}。\n\n請在收件匣中將對方新增到專案，或拒絕該申請。',
+      button: '開啟申請',
+    },
+    joinAccepted: {
+      subject: '你已加入 {workspace}',
+      body: '{actor} 通過了你加入工作區 {workspace} 的申請，並以 {role} 身分將你新增到專案 {project}。',
+      button: '開啟專案',
     },
     assigned: {
       subject: '{ref}：已指派給你',
@@ -73,8 +91,8 @@ export const zhTW: EmailLocaleTexts = {
       button: '開啟文件',
     },
     test: {
-      subject: "It's a Plan 電子郵件測試",
-      body: "如果你看得到這封信，表示 It's a Plan 的電子郵件功能正常。",
+      subject: '{site_name} 電子郵件測試',
+      body: '如果你看得到這封信，表示 {site_name} 的電子郵件功能正常。',
       button: '',
     },
   },

@@ -33,8 +33,13 @@
   "removeWidget": "Supprimer le widget",
   "lastDays": "{days} derniers jours",
   "showRows": "Afficher {count}",
+  "currentCycle": "Cycle en cours",
+  "noActiveCycle": "Aucun cycle en cours.",
+  "cycleEmpty": "Aucun ticket dans ce cycle pour l’instant.",
+  "cyclesOff": "Les cycles sont désactivés dans ce projet.",
   "widgetGroups": {
     "issues": "Tickets",
+    "cycles": "Cycles",
     "agents": "Agents IA et webhooks"
   },
   "widgets": {
@@ -82,6 +87,18 @@
       "label": "Charge des agents",
       "description": "Par agent : tickets délégués ouverts et exécutions réussies"
     },
+    "velocity": {
+      "label": "Vélocité",
+      "description": "Tickets prévus et terminés dans les derniers cycles finis"
+    },
+    "cycle_people": {
+      "label": "Personnes du cycle",
+      "description": "Avancement du cycle en cours par personne ou étiquette"
+    },
+    "cycle_time": {
+      "label": "Temps par colonne",
+      "description": "Temps passé dans chaque colonne par les tickets terminés du cycle en cours"
+    },
     "project_progress": {
       "label": "Project progress",
       "description": "Task completion percentage and state breakdown over time"
@@ -109,6 +126,7 @@
   },
   "breakdown": {
     "empty": "Aucun ticket pour l'instant.",
+    "wholeProject": "Projet entier",
     "by": {
       "status": "État",
       "priority": "Priorité",
@@ -253,6 +271,7 @@
   },
   "agentWorkload": {
     "empty": "Aucun agent dans ce projet.",
+    "emptySeveral": "Aucun agent dans ces projets.",
     "agent": "Agent",
     "delegated": "Délégués",
     "runs": "Exécutions",
@@ -267,6 +286,22 @@
     "inProgress": "En cours",
     "backlog": "Backlog",
     "unassigned": "Non assignés"
+  },
+  "allProjects": "Tous les projets",
+  "home": {
+    "emptyTitle": "Aucun tableau de bord pour l’instant",
+    "emptyDescription": "Un tableau de bord réunit ici les chiffres de plusieurs équipes et projets.",
+    "namePlaceholder": "Vue d’ensemble de l’entreprise",
+    "settings": "Paramètres du tableau de bord",
+    "create": "Créer le tableau de bord",
+    "created": "Tableau de bord créé",
+    "saved": "Tableau de bord enregistré",
+    "delete": "Supprimer le tableau de bord",
+    "deleteTitle": "Supprimer le tableau de bord ?",
+    "deleteText": "« {name} » est supprimé pour tous ceux qui le voient. Ses projets ne changent pas.",
+    "deleted": "Tableau de bord supprimé",
+    "noProjectsTitle": "Aucun projet à afficher",
+    "noProjectsDescription": "Vous n’avez accès aux tableaux de bord dans aucun de ses projets."
   },
   "projectProgress": {
     "taskProgress": "Task progress",

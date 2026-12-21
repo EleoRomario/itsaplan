@@ -12,6 +12,14 @@ export const ru: EmailLocaleTexts = {
     manager: 'менеджер',
     member: 'участник',
   },
+  events: {
+    assigned: '{actor} назначил(а) задачу вам',
+    mentioned: '{actor} упомянул(а) вас',
+    commented: '{actor} оставил(а) комментарий',
+    stateChanged: '{actor} изменил(а) статус с {from} на {to}',
+    stateChangedPlain: '{actor} изменил(а) статус',
+    reacted: '{actor}: реакция {emoji} на ваш комментарий',
+  },
   templates: {
     reset: {
       subject: 'Сброс пароля',
@@ -29,14 +37,24 @@ export const ru: EmailLocaleTexts = {
       button: 'Войти',
     },
     inviteProject: {
-      subject: "Приглашение в {project} в It's a Plan",
+      subject: 'Приглашение в {project} в {site_name}',
       body: `{inviter} приглашает вас в проект {project} с ролью {role}.\n\n${INVITE_NEXT}`,
       button: 'Открыть приглашение',
     },
     inviteTeam: {
-      subject: "Приглашение в команду {team} в It's a Plan",
+      subject: 'Приглашение в команду {team} в {site_name}',
       body: `{inviter} приглашает вас в команду {team} с ролью {role}.\n\n${INVITE_NEXT}`,
       button: 'Открыть приглашение',
+    },
+    joinRequested: {
+      subject: '{requester} просит добавить в {workspace}',
+      body: '{requester} просит добавить в воркспейс {workspace} в {site_name}.\n\nДобавьте человека в проект или отклоните запрос во входящих.',
+      button: 'Открыть запрос',
+    },
+    joinAccepted: {
+      subject: 'Вас добавили в {workspace}',
+      body: '{actor}: ваш запрос на вступление в воркспейс {workspace} принят. Вас добавили в проект {project} с ролью {role}.',
+      button: 'Открыть проект',
     },
     assigned: {
       subject: '{ref}: назначена на вас',
@@ -74,8 +92,8 @@ export const ru: EmailLocaleTexts = {
       button: 'Открыть документ',
     },
     test: {
-      subject: "Проверка почты It's a Plan",
-      body: "Если вы это читаете, почта из It's a Plan работает.",
+      subject: 'Проверка почты {site_name}',
+      body: 'Если вы это читаете, почта из {site_name} работает.',
       button: '',
     },
   },

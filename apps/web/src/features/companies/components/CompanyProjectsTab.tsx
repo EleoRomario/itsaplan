@@ -4,6 +4,7 @@ import Link from 'next/link';
 import { AlertTriangle, FolderKanban, Plus } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 import type { CompanyProjectItem } from '@/lib/api/endpoints/companies';
+import { useWorkspaceSlug } from '@/hooks/useWorkspaceSlug';
 import { projectPath } from '@/utils/paths';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
@@ -17,6 +18,7 @@ export default function CompanyProjectsTab({
   isLoading: boolean;
   onCreateProject?: () => void;
 }) {
+  const ws = useWorkspaceSlug();
   const t = useTranslations('companies');
 
   return (
@@ -45,7 +47,7 @@ export default function CompanyProjectsTab({
             return (
               <Link
                 key={p.id}
-                href={projectPath(p.ref)}
+                href={projectPath(ws, p.ref)}
                 className="flex flex-col justify-between rounded-lg border bg-card p-3.5 transition-colors hover:border-primary/50"
               >
                 <div>

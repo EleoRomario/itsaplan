@@ -4,6 +4,7 @@ import Link from 'next/link';
 import { AlertTriangle, ChevronRight } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 import type { CompanySummary } from '@/lib/api/endpoints/companies';
+import { useWorkspaceSlug } from '@/hooks/useWorkspaceSlug';
 import { companyDetailPath } from '@/utils/paths';
 import { Badge } from '@/components/ui/badge';
 
@@ -14,6 +15,7 @@ export default function CompaniesTable({
   companies: CompanySummary[];
   projectKey: string;
 }) {
+  const ws = useWorkspaceSlug();
   const t = useTranslations('companies');
 
   return (
@@ -49,7 +51,7 @@ export default function CompaniesTable({
               >
                 <td className="px-3 py-2.5">
                   <Link
-                    href={companyDetailPath(projectKey, c.id)}
+                    href={companyDetailPath(ws, projectKey, c.id)}
                     className="flex flex-col gap-0.5 hover:text-primary"
                   >
                     <div className="flex items-center gap-1.5 font-medium text-foreground">
@@ -96,7 +98,7 @@ export default function CompaniesTable({
                 </td>
                 <td className="px-2 py-2.5 text-end">
                   <Link
-                    href={companyDetailPath(projectKey, c.id)}
+                    href={companyDetailPath(ws, projectKey, c.id)}
                     className="inline-flex text-muted-foreground hover:text-foreground"
                   >
                     <ChevronRight className="h-4 w-4" />

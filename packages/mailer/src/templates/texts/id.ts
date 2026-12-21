@@ -12,6 +12,14 @@ export const id: EmailLocaleTexts = {
     manager: 'manajer',
     member: 'anggota',
   },
+  events: {
+    assigned: '{actor} menetapkan issue ini kepada Anda',
+    mentioned: '{actor} menyebut Anda',
+    commented: '{actor} berkomentar',
+    stateChanged: '{actor} mengubah status dari {from} ke {to}',
+    stateChangedPlain: '{actor} mengubah status',
+    reacted: '{actor} bereaksi pada komentar Anda dengan {emoji}',
+  },
   templates: {
     reset: {
       subject: 'Atur ulang kata sandi Anda',
@@ -29,14 +37,24 @@ export const id: EmailLocaleTexts = {
       button: 'Masuk',
     },
     inviteProject: {
-      subject: "Anda diundang ke {project} di It's a Plan",
+      subject: 'Anda diundang ke {project} di {site_name}',
       body: `{inviter} mengundang Anda untuk bergabung dengan {project} sebagai {role}.\n\n${INVITE_NEXT}`,
       button: 'Buka undangan',
     },
     inviteTeam: {
-      subject: "Anda diundang ke {team} di It's a Plan",
+      subject: 'Anda diundang ke {team} di {site_name}',
       body: `{inviter} mengundang Anda untuk bergabung dengan tim {team} sebagai {role}.\n\n${INVITE_NEXT}`,
       button: 'Buka undangan',
+    },
+    joinRequested: {
+      subject: '{requester} minta bergabung ke {workspace}',
+      body: '{requester} minta bergabung ke workspace {workspace} di {site_name}.\n\nTambahkan orang ini ke proyek atau tolak permintaannya di kotak masuk Anda.',
+      button: 'Buka permintaan',
+    },
+    joinAccepted: {
+      subject: 'Anda ditambahkan ke {workspace}',
+      body: '{actor} menyetujui permintaan Anda untuk bergabung ke workspace {workspace} dan menambahkan Anda ke proyek {project} sebagai {role}.',
+      button: 'Buka proyek',
     },
     assigned: {
       subject: '{ref}: ditugaskan kepada Anda',
@@ -74,8 +92,8 @@ export const id: EmailLocaleTexts = {
       button: 'Buka dokumen',
     },
     test: {
-      subject: "Tes email It's a Plan",
-      body: "Jika Anda bisa membaca ini, email dari It's a Plan berfungsi.",
+      subject: 'Tes email {site_name}',
+      body: 'Jika Anda bisa membaca ini, email dari {site_name} berfungsi.',
       button: '',
     },
   },

@@ -1,16 +1,16 @@
 {
-  "noAccess": "Panolara erişiminiz yok.",
+  "noAccess": "Gösterge panellerine erişiminiz yok.",
   "defaultName": "Genel Bakış",
-  "newDashboard": "Yeni pano",
-  "renameDashboard": "Panoyu yeniden adlandır",
-  "namePlaceholder": "Pano adı",
-  "options": "Pano seçenekleri",
+  "newDashboard": "Yeni gösterge paneli",
+  "renameDashboard": "Gösterge panelini yeniden adlandır",
+  "namePlaceholder": "Gösterge paneli adı",
+  "options": "Gösterge paneli seçenekleri",
   "rename": "Yeniden adlandır",
   "editLayout": "Düzeni düzenle",
   "discard": "Değişiklikleri at",
-  "saveDashboard": "Panoyu kaydet",
+  "saveDashboard": "Gösterge panelini kaydet",
   "saveChanges": "Değişiklikleri kaydet",
-  "noWidgets": "Henüz bileşen yok. Panoyu oluşturmak için bir bileşen ekleyin.",
+  "noWidgets": "Henüz bileşen yok. Gösterge panelini oluşturmak için bir bileşen ekleyin.",
   "addWidget": "Bileşen ekle",
   "searchWidgets": "Bileşenlerde ara",
   "clearSearch": "Aramayı temizle",
@@ -18,7 +18,7 @@
   "noWidgetMatchesInGroup": "Bu grupta “{query}” ile eşleşen bileşen yok. Tüm gruplarda aramak için Tümü'nü seçin.",
   "addPanel": {
     "title": "Bileşen ekle",
-    "description": "Bir bileşeni panoya sürükleyin.",
+    "description": "Bir bileşeni gösterge paneline sürükleyin.",
     "all": "Tümü",
     "groupFilter": "Bileşen grubu",
     "added": "{count, plural, =1 {Eklendi} other {# kez eklendi}}",
@@ -33,8 +33,13 @@
   "removeWidget": "Bileşeni kaldır",
   "lastDays": "Son {days} gün",
   "showRows": "{count} göster",
+  "currentCycle": "Mevcut döngü",
+  "noActiveCycle": "Aktif döngü yok.",
+  "cycleEmpty": "Bu döngüde henüz iş yok.",
+  "cyclesOff": "Bu projede döngüler kapalı.",
   "widgetGroups": {
     "issues": "İşler",
+    "cycles": "Döngüler",
     "agents": "Yapay zekâ ajanları ve webhook'lar"
   },
   "widgets": {
@@ -82,6 +87,18 @@
       "label": "Ajan iş yükü",
       "description": "Her ajan için: devredilen açık işler ve başarılı çalıştırmalar"
     },
+    "velocity": {
+      "label": "Hız",
+      "description": "Son biten döngülerde planlanan ve tamamlanan işler"
+    },
+    "cycle_people": {
+      "label": "Döngüdeki kişiler",
+      "description": "Mevcut döngünün kişiye veya etikete göre ilerlemesi"
+    },
+    "cycle_time": {
+      "label": "Sütunlarda geçen süre",
+      "description": "Mevcut döngüde tamamlanan işlerin her sütunda geçirdiği süre"
+    },
     "project_progress": {
       "label": "Project progress",
       "description": "Task completion percentage and state breakdown over time"
@@ -109,6 +126,7 @@
   },
   "breakdown": {
     "empty": "Henüz iş yok.",
+    "wholeProject": "Tüm proje",
     "by": {
       "status": "Durum",
       "priority": "Öncelik",
@@ -253,6 +271,7 @@
   },
   "agentWorkload": {
     "empty": "Bu projede ajan bulunmuyor.",
+    "emptySeveral": "Bu projelerde ajan bulunmuyor.",
     "agent": "Ajan",
     "delegated": "Devredilen",
     "runs": "Çalıştırmalar",
@@ -267,6 +286,22 @@
     "inProgress": "Devam ediyor",
     "backlog": "İş Havuzu",
     "unassigned": "Atanmamış"
+  },
+  "allProjects": "Tüm projeler",
+  "home": {
+    "emptyTitle": "Henüz gösterge paneli yok",
+    "emptyDescription": "Buradaki bir gösterge paneli, birkaç ekibin ve projenin işlerini birlikte sayar.",
+    "namePlaceholder": "Şirkete genel bakış",
+    "settings": "Gösterge paneli ayarları",
+    "create": "Gösterge paneli oluştur",
+    "created": "Gösterge paneli oluşturuldu",
+    "saved": "Gösterge paneli kaydedildi",
+    "delete": "Gösterge panelini sil",
+    "deleteTitle": "Gösterge paneli silinsin mi?",
+    "deleteText": "“{name}” onu gören herkes için silinir. Projeleri olduğu gibi kalır.",
+    "deleted": "Gösterge paneli silindi",
+    "noProjectsTitle": "Gösterilecek proje yok",
+    "noProjectsDescription": "Projelerinin hiçbirinde gösterge panellerine erişiminiz yok."
   },
   "projectProgress": {
     "taskProgress": "Task progress",
